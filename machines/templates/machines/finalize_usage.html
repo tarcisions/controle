@@ -1,0 +1,48 @@
+{% extends 'machines/base.html' %}
+
+{% block title %}Finalizar Uso - Controle de Máquinas{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Finalizar Uso de Máquina</h1>
+        
+        {% if not active_usages %}
+            <div class="alert alert-info">
+                <h5>Nenhuma máquina em uso no momento</h5>
+                <p class="mb-0">Todas as máquinas estão disponíveis.</p>
+            </div>
+            <a href="{% url 'machine_list' %}" class="btn btn-primary">
+                Voltar para Máquinas
+            </a>
+        {% else %}
+            <p class="lead">Selecione o uso que deseja finalizar:</p>
+            
+            <div class="row">
+                {% for usage in active_usages %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ usage.machine.name }}</h5>
+                                <p class="card-text">
+                                    <strong>Usuário:</strong> {{ usage.user_name }}<br>
+                                    <strong>Início:</strong> {{ usage.start_time|date:"d/m/Y H:i" }}<br>
+                                    <strong>Duração:</strong> {{ usage.start_time|timesince }}
+                                </p>
+                                
+                                <form method="post" onsubmit="return confirm('Deseja realmente finalizar o uso desta máquina?');">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="usage_id" value="{{ usage.id }}">
+                                    <button type="submit" class="btn btn-danger w-100">
+                                        ⏹️ Finalizar Uso
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

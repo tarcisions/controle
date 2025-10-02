@@ -1,0 +1,50 @@
+[
+    {
+        "model": "machines.machine",
+        "pk": 1,
+        "fields": {
+            "name": "VM-BYD-HMG",
+            "description": "VM-BYD-HMG"
+        }
+    },
+    {
+        "model": "machines.machine",
+        "pk": 2,
+        "fields": {
+            "name": "VM-KURUMA-HMG",
+            "description": "VM-KURUMA-HMG"
+        }
+    },
+    {
+        "model": "machines.machine",
+        "pk": 3,
+        "fields": {
+            "name": "VM-JEEP-HMG",
+            "description": "VM-JEEP-HMG"
+        }
+    },
+    {
+        "model": "machines.machine",
+        "pk": 4,
+        "fields": {
+            "name": "VM-BYD-PRD",
+            "description": "VM-BYD-PRD"
+        }
+    },
+    {
+        "model": "machines.machine",
+        "pk": 5,
+        "fields": {
+            "name": "VM-KURUMA-PRD",
+            "description": "VM-KURUMA-PRD"
+        }
+    },
+    {
+        "model": "machines.machine",
+        "pk": 6,
+        "fields": {
+            "name": "VM-JEEP-PRD",
+            "description": "VM-JEEP-PRD"
+        }
+    }
+]

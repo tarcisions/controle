@@ -1,0 +1,54 @@
+{% extends 'machines/base.html' %}
+
+{% block title %}Máquinas - Controle de Máquinas{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Lista de Máquinas</h1>
+        
+        {% if not machines %}
+            <div class="alert alert-info">
+                <p class="mb-0">Nenhuma máquina cadastrada no sistema.</p>
+            </div>
+        {% else %}
+            <div class="row">
+                {% for machine in machines %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ machine.name }}</h5>
+                                {% if machine.description %}
+                                    <p class="card-text text-muted">{{ machine.description }}</p>
+                                {% endif %}
+                                
+                                {% if machine.is_available %}
+                                    <div class="alert alert-success mb-0">
+                                        <strong>✅ Disponível</strong>
+                                    </div>
+                                {% else %}
+                                    {% with current_usage=machine.get_current_usage %}
+                                        <div class="alert alert-danger mb-0">
+                                            <strong>❌ Em uso</strong><br>
+                                            <small>
+                                                Por: {{ current_usage.user_name }}<br>
+                                                Desde: {{ current_usage.start_time|date:"d/m/Y H:i" }}
+                                            </small>
+                                        </div>
+                                    {% endwith %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <div class="mt-4">
+            <a href="{% url 'register_usage' %}" class="btn btn-primary btn-lg">
+                📝 Registrar Novo Uso
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
