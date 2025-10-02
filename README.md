@@ -102,63 +102,6 @@ Quando terminar de usar o sistema:
 deactivate
 ```
 
-## Como Fazer Deploy no Replit
-
-### Opção 1: Deploy Automático (Recomendado)
-
-1. Acesse [Replit](https://replit.com)
-2. Faça login na sua conta
-3. Clique em "Create Repl"
-4. Selecione "Import from GitHub" ou faça upload do projeto
-5. O Replit detectará automaticamente que é um projeto Django
-6. Clique em "Run" - o Replit já está configurado para rodar o servidor
-
-### Opção 2: Deploy Manual
-
-Se você já tem o projeto no Replit:
-
-1. **Instalar Dependências**: O Replit instalará automaticamente baseado no `requirements.txt`
-
-2. **Executar Migrations**:
-   - Abra o Shell no Replit
-   - Execute: `python manage.py migrate`
-
-3. **Carregar Dados Iniciais**:
-   - No Shell: `python manage.py loaddata initial_machines`
-
-4. **Iniciar o Servidor**:
-   - Clique no botão "Run"
-   - Ou no Shell: `python manage.py runserver 0.0.0.0:5000`
-
-5. **Acessar o Sistema**:
-   - O Replit fornecerá uma URL pública automaticamente
-   - Formato: `https://seu-projeto.seu-usuario.repl.co`
-
-### Configurações de Deploy no Replit
-
-O projeto já está configurado com:
-
-- **Workflow de Run**: Executa `python manage.py runserver 0.0.0.0:5000`
-- **Porta**: 5000 (mapeada automaticamente para 80/443)
-- **CSRF**: Configurado para aceitar domínios `*.replit.dev` e `*.repl.co`
-- **ALLOWED_HOSTS**: Aceita todos os hosts (configurado para ambiente de desenvolvimento)
-
-### Variáveis de Ambiente (Produção)
-
-Para um ambiente de produção real, recomenda-se:
-
-1. No Replit, vá em "Secrets" (ícone de cadeado)
-2. Adicione as seguintes variáveis:
-   - `SECRET_KEY`: Uma chave secreta única
-   - `DEBUG`: `False`
-
-3. Atualize `settings.py` para usar essas variáveis:
-```python
-import os
-SECRET_KEY = os.environ.get('SECRET_KEY', 'chave-padrao')
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
-```
-
 ## Estrutura do Projeto
 
 ```
